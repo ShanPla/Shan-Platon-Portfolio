@@ -64,3 +64,21 @@ export function MoonIcon(props) {
     </Icon>
   );
 }
+
+export function ZoomInIcon(props) {
+  return (
+    <Icon {...props}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-4-4M8 11h6M11 8v6" />
+    </Icon>
+  );
+}
+
+export function ZoomOutIcon(props) {
+  return (
+    <Icon {...props}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-4-4M8 11h6" />
+    </Icon>
+  );
+}
