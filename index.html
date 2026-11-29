@@ -56,6 +56,50 @@
       content="Shan Platon, Software &amp; Web Developer. Final-year CS student, open to OJT."
     />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Tells search engines who the site is about (schema.org), so a search
+         for my name can show the right profile. Keep it in step with
+         profile in src/data/content.js. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://shan-platon-portfolio.vercel.app/#person",
+            "name": "Shan Christian M. Platon",
+            "alternateName": "Shan Platon",
+            "jobTitle": "Software & Web Developer",
+            "description": "Final-year Computer Science student at De La Salle Lipa, open to OJT. Frontend developer building web and mobile systems with React, React Native, and Supabase.",
+            "url": "https://shan-platon-portfolio.vercel.app/",
+            "image": "https://shan-platon-portfolio.vercel.app/og.png",
+            "email": "mailto:platonshan0@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Tanauan City",
+              "addressRegion": "Batangas",
+              "addressCountry": "PH"
+            },
+            "affiliation": {
+              "@type": "CollegeOrUniversity",
+              "name": "De La Salle Lipa"
+            },
+            "knowsAbout": ["React", "Next.js", "TypeScript", "React Native", "Expo", "Supabase", "Tailwind CSS", "ESP32"],
+            "sameAs": [
+              "https://github.com/ShanPla",
+              "https://www.linkedin.com/in/shan-platon-933454448/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://shan-platon-portfolio.vercel.app/#website",
+            "name": "Shan Platon",
+            "url": "https://shan-platon-portfolio.vercel.app/",
+            "author": { "@id": "https://shan-platon-portfolio.vercel.app/#person" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
