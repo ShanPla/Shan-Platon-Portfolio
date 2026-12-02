@@ -1,3 +1,4 @@
+import { execSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
@@ -9,12 +10,33 @@ const site = "https://shan-platon-portfolio.vercel.app";
 const content = new URL("./src/data/content.js", import.meta.url);
 const loadProjects = async () => (await import(content.href)).projects;
 
+// The date (YYYY-MM-DD) of the last commit that touched these paths, or of
+// the last commit at all; the build date if git isn't there to ask.
+function lastChanged(...paths) {
+  const ask = (args) => {
+    try {
+      return execSync(`git log -1 --format=%cs ${args}`, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    } catch {
+      return "";
+    }
+  };
+  return (paths.length && ask(`-- ${paths.join(" ")}`)) || ask("") || new Date().toISOString().slice(0, 10);
+}
+
 // Builds sitemap.xml from the project list, so it never drifts from the site.
+// lastmod: the home page changes with any commit; a project page with its
+// screenshots or preview card, else with the last commit.
 const sitemap = {
   name: "sitemap",
   async generateBundle() {
     const projects = await loadProjects();
-    const paths = ["/", ...projects.map(({ id }) => `/projects/${id}`)];
+    const pages = [
+      { path: "/", lastmod: lastChanged() },
+      ...projects.map(({ id }) => ({
+        path: `/projects/${id}`,
+        lastmod: lastChanged(`public/projects/${id}`, `public/og/${id}.png`),
+      })),
+    ];
 
     this.emitFile({
       type: "asset",
@@ -22,7 +44,7 @@ const sitemap = {
       source: [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-        ...paths.map((path) => `  <url><loc>${site}${path}</loc></url>`),
+        ...pages.map(({ path, lastmod }) => `  <url><loc>${site}${path}</loc><lastmod>${lastmod}</lastmod></url>`),
         "</urlset>",
         "",
       ].join("\n"),
