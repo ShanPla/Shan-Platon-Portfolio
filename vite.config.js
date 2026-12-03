@@ -113,4 +113,9 @@ const pages = {
 
 export default defineConfig({
   plugins: [react(), sitemap, pages],
+  // npm test (Vitest). Only tests/unit; the browser tests in tests/e2e run
+  // with Playwright instead.
+  test: {
+    include: ["tests/unit/**/*.test.js"],
+  },
 });
