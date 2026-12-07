@@ -8,7 +8,9 @@
     <meta name="google-site-verification" content="56dN8lEiwl5vQMItkci-8nf4MLKrqRk6XT1XaRe_HQw" />
 
     <!-- Dark mode before the first paint: the visitor's saved pick, or else
-         the system setting. ThemeToggle.jsx keeps both up to date. -->
+         the system setting. ThemeToggle.jsx keeps both up to date. The
+         Content-Security-Policy in vercel.json allows this script by its
+         hash, so any change to it needs a new hash there; npm test checks. -->
     <script>
       var theme = null;
       try {
