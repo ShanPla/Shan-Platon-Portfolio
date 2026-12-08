@@ -1,17 +1,20 @@
 # Shan Platon — Developer Portfolio
 
+[![CI](https://github.com/ShanPla/Shan-Platon-Portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/ShanPla/Shan-Platon-Portfolio/actions/workflows/ci.yml)
+
 ![Shan Platon, Software & Web Developer](public/og.png)
 
 My portfolio as a final-year Computer Science student at De La Salle Lipa:
 a home page with About, Skills, Projects and Contact, and a page for each
 project with its overview, my part in it, features and screenshots.
 
-**Live:** https://shan-platon-portfolio.vercel.app
+**Live:** https://shan-platon-portfolio.vercel.app · **Resume:** [PDF](public/Resume-Platon.pdf)
 
 ## Features
 
 - A page per project (`/projects/:id`) with a screenshot carousel and a
-  full-screen screenshot viewer (swipe, arrow keys, deep links like `?shot=3`)
+  full-screen screenshot viewer (swipe, arrow keys, deep links like `?shot=3`,
+  and zoom with a double tap or the Zoom button)
 - Light and dark mode: follows the system setting, with a day/night switch in
   the header that is remembered per browser; switching draws the new theme in
   like a curtain from both sides
@@ -20,8 +23,12 @@ project with its overview, my part in it, features and screenshots.
 - On phones, the section links get a second row in the header
 - Built for keyboard and screen-reader use: skip link, visible focus, 44px
   tap targets, reduced-motion support, WCAG AA contrast in both themes
-- Its own link-preview card per project, real 404s, a sitemap, and visit
-  counts with Vercel Web Analytics (no cookies)
+- Its own link-preview card per project, real 404s, a sitemap with
+  last-changed dates, structured data for search engines, a home screen icon,
+  and visit counts with Vercel Web Analytics (no cookies)
+- A Content Security Policy and other security headers
+- Tested on every push: content and unit tests with Vitest, browser tests
+  with Playwright on a desktop and a phone screen, run by GitHub Actions
 
 ## Tech stack
 
@@ -31,20 +38,28 @@ project with its overview, my part in it, features and screenshots.
   so one set of classes covers both themes
 - Self-hosted variable fonts from [Fontsource](https://fontsource.org):
   Inter, Space Grotesk and JetBrains Mono
-- Hosted on [Vercel](https://vercel.com)
+- [Vitest](https://vitest.dev) and [Playwright](https://playwright.dev) for tests
+- Hosted on [Vercel](https://vercel.com), with CI on GitHub Actions
 
 ## Project structure
 
 ```
-├── index.html               # Entry HTML: meta and preview tags, dark-mode script
+├── index.html               # Entry HTML: meta, preview tags, structured data, dark-mode script
 ├── vite.config.js           # Builds sitemap.xml, the project pages and 404.html
-├── vercel.json              # Routes, redirects, caching and security headers
+├── vercel.json              # Routes, redirects, caching, security headers and CSP
+├── playwright.config.js     # Browser tests: desktop and phone
+├── .github/workflows/ci.yml # Tests on every push
+├── tests/
+│   ├── unit/                # npm test: helpers, content.js against public/, CSP hash
+│   └── e2e/                 # npm run test:e2e: the site in a browser
 ├── tailwind.config.js       # Theme tokens (colours read from CSS variables)
 ├── scripts/
 │   └── make-image-copies.js # npm run images: smaller screenshot copies
 ├── public/
 │   ├── og.png               # The site's link-preview card
 │   ├── og/<id>.png          # Each project's link-preview card
+│   ├── Resume-Platon.pdf    # The resume the Resume buttons open
+│   ├── site.webmanifest     # Home screen name and icons
 │   └── projects/<id>/       # Screenshots and their smaller copies
 └── src/
     ├── main.jsx             # Entry: fonts, router, error fallback, analytics
@@ -69,6 +84,23 @@ npm run dev       # dev server, usually http://localhost:5173
 npm run build     # static site in dist/
 npm run preview   # serves dist/ locally
 ```
+
+## Tests
+
+```bash
+npm test          # Vitest: helpers, content.js checks, CSP hash
+npm run test:e2e  # Playwright: builds, serves and tests the site
+```
+
+`npm test` checks that every screenshot named in `src/data/content.js`
+exists at the size it says, with its smaller copies and alt text, and that
+each project has a preview card. It also fails if the inline script in
+`index.html` changes without a matching hash in the Content Security Policy
+in `vercel.json`.
+
+The browser tests use Playwright's Chromium (`npx playwright install
+chromium` once). To use an installed Chrome instead, set `PW_CHANNEL=chrome`.
+GitHub Actions runs both on every push to `main`.
 
 ## Routes and deployment
 
@@ -127,11 +159,12 @@ explain each field.
    the photo frame beside the hero text on desktop and a small circle on
    phones. Left as `null`, both show initials.
 
-## Adding a downloadable resume
+## Updating the resume
 
-1. Add the file to `public/`, e.g. `public/resume.pdf`.
-2. In `src/data/content.js`, set `profile.resume` to `"/resume.pdf"`. The hero
-   then shows a Resume button next to GitHub.
+Replace `public/Resume-Platon.pdf` with the new file under the same name.
+The Resume buttons in the hero and in Contact open whatever file
+`profile.resume` in `src/data/content.js` points to; set it to `null` to hide
+them.
 
 ## License
 
