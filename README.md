@@ -23,6 +23,8 @@ project with its overview, my part in it, features and screenshots.
 - On phones, the section links get a second row in the header
 - Built for keyboard and screen-reader use: skip link, visible focus, 44px
   tap targets, reduced-motion support, WCAG AA contrast in both themes
+- My GitHub contribution graph inside the More on GitHub tile, kept current by
+  a Vercel function, which leaves just the link if GitHub can't be read
 - Its own link-preview card per project, real 404s, a sitemap with
   last-changed dates, structured data for search engines, a home screen icon,
   and visit counts with Vercel Web Analytics (no cookies)
@@ -47,6 +49,7 @@ project with its overview, my part in it, features and screenshots.
 ├── index.html               # Entry HTML: meta, preview tags, structured data, dark-mode script
 ├── vite.config.js           # Builds sitemap.xml, the project pages and 404.html
 ├── vercel.json              # Routes, redirects, caching, security headers and CSP
+├── api/contributions.js     # Vercel function: my GitHub graph as JSON, cached 6 hours
 ├── playwright.config.js     # Browser tests: desktop and phone
 ├── .github/workflows/ci.yml # Tests on every push
 ├── tests/

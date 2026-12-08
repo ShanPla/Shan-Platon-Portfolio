@@ -102,6 +102,27 @@ test("the address follows the section, and a reload stays there", async ({ page 
   await expect(page).toHaveURL(/\/$/);
 });
 
+test("the GitHub graph shows inside the GitHub tile, or stays out if it can't load", async ({ page }) => {
+  const days = [
+    { date: "2026-11-01", level: 0, count: 0 },
+    { date: "2026-11-02", level: 2, count: 3 },
+  ];
+  await page.route("**/api/contributions", (route) => route.fulfill({ json: { total: 1234, days } }));
+  await page.goto("/");
+  const graph = page.getByRole("img", { name: "GitHub contribution graph for the last year" });
+  await expect(graph).toBeAttached();
+  const tile = page.getByRole("link", { name: /More on GitHub/ });
+  await expect(tile).toContainText("1,234 contributions in the last year");
+  await expect(tile.getByRole("img", { name: "GitHub contribution graph for the last year" })).toBeAttached();
+  await expect(graph.locator("span[title]")).toHaveCount(2);
+
+  // vite preview has no /api, like any failure.
+  await page.unroute("**/api/contributions");
+  await page.reload();
+  await expect(page.locator("#projects")).toContainText("More on GitHub");
+  await expect(page.locator("#projects")).not.toContainText("contributions in the last year");
+});
+
 test("the screenshot viewer opens, zooms and closes", async ({ page }) => {
   await page.goto("/projects/lipaaction");
   await page.getByRole("button", { name: "Open larger view" }).first().click();
