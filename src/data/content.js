@@ -311,6 +311,10 @@ export const projects = [
       "Test mode simulates gas readings and turns off after 5\u00a0minutes",
     ],
 
+    // shotsLabel / shotNoun (optional): what to call this project's pictures,
+    // when they aren't screenshots.
+    shotsLabel: "Photos & Diagrams",
+    shotNoun: "picture",
     // Photos of the build, a parts diagram and a logic chart, all 16:10.
     shotSize: { width: 1600, height: 1000 },
     image: "/projects/fire-detection/breadboard.webp",

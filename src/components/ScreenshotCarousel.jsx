@@ -9,7 +9,7 @@ import { pad } from "../utils.js";
  * screens. Clicking a slide calls onOpen with that slide's index.
  * `size` ({ width, height }) reserves each slide's space before it loads.
  */
-export default function ScreenshotCarousel({ shots, label, size, onOpen, className = "" }) {
+export default function ScreenshotCarousel({ shots, label, noun = "screenshot", size, onOpen, className = "" }) {
   const [index, setIndex] = useState(0);
   // Neighbouring slides are clipped out of view, so lazy loading would wait
   // until they slide in. Once the first slide has loaded, fetch them early.
@@ -204,7 +204,7 @@ export default function ScreenshotCarousel({ shots, label, size, onOpen, classNa
 
           <p aria-live="polite" aria-atomic="true" className="[grid-area:1/1]">
             <span className="sr-only">
-              Screenshot {index + 1} of {count}:{" "}
+              {noun === "screenshot" ? "Screenshot" : "Picture"} {index + 1} of {count}:{" "}
             </span>
             {shots[index].caption}
           </p>
@@ -214,7 +214,7 @@ export default function ScreenshotCarousel({ shots, label, size, onOpen, classNa
           <button
             type="button"
             onClick={() => step(-1)}
-            aria-label="Previous screenshot"
+            aria-label={`Previous ${noun}`}
             className={arrowClass}
           >
             <ChevronLeftIcon className="h-4 w-4" />
@@ -230,7 +230,7 @@ export default function ScreenshotCarousel({ shots, label, size, onOpen, classNa
           <button
             type="button"
             onClick={() => step(1)}
-            aria-label="Next screenshot"
+            aria-label={`Next ${noun}`}
             className={arrowClass}
           >
             <ChevronRightIcon className="h-4 w-4" />

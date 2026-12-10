@@ -24,7 +24,7 @@ const DOUBLE_TAP = 300;
  * Rendered into document.body: Reveal's transform on the page sections
  * would otherwise pin a fixed overlay to the section instead of the window.
  */
-export default function Lightbox({ shots, index, label, onIndexChange, onClose }) {
+export default function Lightbox({ shots, index, label, noun = "screenshot", onIndexChange, onClose }) {
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
   const swipe = useRef(null);
@@ -391,7 +391,7 @@ export default function Lightbox({ shots, index, label, onIndexChange, onClose }
               <button
                 type="button"
                 onClick={() => step(-1)}
-                aria-label="Previous screenshot"
+                aria-label={`Previous ${noun}`}
                 title="Previous (←)"
                 className={`${sideArrowClass} left-5`}
               >
@@ -401,7 +401,7 @@ export default function Lightbox({ shots, index, label, onIndexChange, onClose }
               <button
                 type="button"
                 onClick={() => step(1)}
-                aria-label="Next screenshot"
+                aria-label={`Next ${noun}`}
                 title="Next (→)"
                 className={`${sideArrowClass} right-5`}
               >
@@ -433,7 +433,7 @@ export default function Lightbox({ shots, index, label, onIndexChange, onClose }
               className="min-w-0 flex-1 py-2.5 text-sm leading-6 text-onblock/80 lg:py-0 lg:text-center [@media(max-height:480px)]:py-0"
             >
               <span className="sr-only">
-                Screenshot {index + 1} of {count}:{" "}
+                {noun === "screenshot" ? "Screenshot" : "Picture"} {index + 1} of {count}:{" "}
               </span>
               {shot.caption}
             </p>
@@ -443,7 +443,7 @@ export default function Lightbox({ shots, index, label, onIndexChange, onClose }
                 <button
                   type="button"
                   onClick={() => step(-1)}
-                  aria-label="Previous screenshot"
+                  aria-label={`Previous ${noun}`}
                   title="Previous (←)"
                   className={arrowClass}
                 >
@@ -460,7 +460,7 @@ export default function Lightbox({ shots, index, label, onIndexChange, onClose }
                 <button
                   type="button"
                   onClick={() => step(1)}
-                  aria-label="Next screenshot"
+                  aria-label={`Next ${noun}`}
                   title="Next (→)"
                   className={arrowClass}
                 >

@@ -205,12 +205,15 @@ export default function ProjectDetail() {
   // repeat the description under the title.
   const showOverview = Boolean(project.overview || overviewShot);
 
+  const shotsLabel = project.shotsLabel ?? "Selected Screens";
+  const shotNoun = project.shotNoun ?? "screenshot";
+
   // Number only the sections this project shows, so labels never skip.
   const sections = [
     showOverview && "Overview",
     project.contribution?.length > 0 && "My Contribution",
     project.features?.length > 0 && "Key Features",
-    "Selected Screens",
+    shotsLabel,
   ].filter(Boolean);
 
   const label = (name) =>
@@ -407,8 +410,8 @@ export default function ProjectDetail() {
           <section className="mt-16">
             {/* The label doubles as this section's heading; aria-label keeps
                 the number and the capitals out of its spoken name. */}
-            <SectionLabel as="h2" aria-label="Selected screens">
-              {label("Selected Screens")}
+            <SectionLabel as="h2" aria-label={shotsLabel}>
+              {label(shotsLabel)}
             </SectionLabel>
 
             {screenshots.length > 0 ? (
@@ -416,7 +419,8 @@ export default function ProjectDetail() {
                 key={project.id}
                 shots={screenshots}
                 size={project.shotSize}
-                label={`${project.name} screenshots`}
+                label={`${project.name} ${shotNoun}s`}
+                noun={shotNoun}
                 onOpen={(index) => openViewer(firstScreenshot + index)}
                 className="mt-4"
               />
@@ -522,7 +526,8 @@ export default function ProjectDetail() {
         <Lightbox
           shots={viewerShots}
           index={viewerIndex}
-          label={`${project.name} screenshots`}
+          label={`${project.name} ${shotNoun}s`}
+          noun={shotNoun}
           onIndexChange={stepViewer}
           onClose={closeViewer}
         />
