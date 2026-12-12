@@ -41,6 +41,7 @@ function Avatar() {
     <img
       src={src}
       alt={profile.name}
+      loading="lazy"
       onError={() => setImgError(true)}
       className="h-16 w-16 shrink-0 rounded-full border border-line object-cover sm:h-20 sm:w-20"
     />
@@ -67,6 +68,8 @@ function Portrait() {
         <img
           src={profile.image}
           alt={profile.name}
+          // Lazy so the browser skips whichever photo this screen hides.
+          loading="lazy"
           onError={() => setImgError(true)}
           className="block aspect-[4/5] w-full rounded-md border border-line object-cover"
         />
