@@ -20,6 +20,14 @@ export default function Footer() {
               {profile.email}
             </a>
           </li>
+          {profile.resume && (
+            <li>
+              <a href={profile.resume} target="_blank" rel="noreferrer" className={LINK}>
+                Resume
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          )}
           <li>
             <a href={profile.github} target="_blank" rel="noreferrer" className={LINK}>
               GitHub
