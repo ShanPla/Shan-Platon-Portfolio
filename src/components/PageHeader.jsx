@@ -12,7 +12,7 @@ export default function PageHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b bg-paper/95 backdrop-blur ${
+      className={`sticky top-0 z-50 border-b bg-paper/95 backdrop-blur ${
         settled ? "transition-[border-color,box-shadow] duration-300" : ""
       } ${scrolled ? "border-line shadow-md shadow-ink/5" : "border-transparent"}`}
     >
