@@ -102,6 +102,21 @@ const pages = {
       page = swap(page, meta("og:image"), `${site}${card}`);
       page = swap(page, meta("og:image:alt"), `${project.name}, a project by Shan Platon.`);
 
+      // What this page is about, for search engines. "<" is escaped so the
+      // text can't close the script tag.
+      const data = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        name: project.name,
+        description: project.description.replace(/\u2060/g, ""),
+        url,
+        codeRepository: project.github,
+        keywords: project.stack.join(", "),
+        image: `${site}${card}`,
+        author: { "@id": `${site}/#person` },
+      }).replace(/</g, "\\u003c");
+      page = page.replace("</head>", `  <script type="application/ld+json">${data}</script>\n  </head>`);
+
       this.emitFile({ type: "asset", fileName: `projects/${project.id}/index.html`, source: page });
     }
 
