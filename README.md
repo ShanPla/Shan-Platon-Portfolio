@@ -20,7 +20,8 @@ project with its overview, my part in it, features and screenshots.
   like a curtain from both sides
 - The address follows the section being read, so a reload or a copied link
   lands there, and a reload keeps your exact spot
-- On phones, the section links get a second row in the header
+- The header shows which section you are reading, and on phones the section
+  links get a second row
 - Built for keyboard and screen-reader use: skip link, visible focus, 44px
   tap targets, reduced-motion support, WCAG AA contrast in both themes
 - My GitHub contribution graph inside the More on GitHub tile, kept current by
@@ -29,8 +30,9 @@ project with its overview, my part in it, features and screenshots.
   last-changed dates, structured data for search engines, a home screen icon,
   and visit counts with Vercel Web Analytics (no cookies)
 - A Content Security Policy and other security headers
-- Tested on every push: content and unit tests with Vitest, browser tests
-  with Playwright on a desktop and a phone screen, run by GitHub Actions
+- Tested on every push: content and unit tests with Vitest, browser tests and
+  an accessibility scan with Playwright on a desktop and a phone screen, run by
+  GitHub Actions
 
 ## Tech stack
 
@@ -92,7 +94,7 @@ npm run preview   # serves dist/ locally
 
 ```bash
 npm test          # Vitest: helpers, content.js checks, CSP hash
-npm run test:e2e  # Playwright: builds, serves and tests the site
+npm run test:e2e  # Playwright: builds, serves and tests the site, with axe
 ```
 
 `npm test` checks that every screenshot named in `src/data/content.js`
@@ -153,6 +155,8 @@ explain each field.
    exist from these sizes, so keep them exact.
 4. If left empty, the card and the project page show a
    "Screenshots coming soon" placeholder.
+5. If the pictures aren't screenshots, set `shotsLabel` (the section's name) and
+   `shotNoun` (what screen readers call each one), as the ESP32 project does.
 
 ## Adding a profile photo
 
@@ -161,6 +165,8 @@ explain each field.
 2. In `src/data/content.js`, set `profile.image` to `"/profile.jpg"`. It fills
    the photo frame beside the hero text on desktop and a small circle on
    phones. Left as `null`, both show initials.
+3. For that circle, set `profile.avatar` to a square crop of the face, e.g.
+   `"/profile-face.webp"`; without one, the circle shows the middle of the photo.
 
 ## Updating the resume
 
