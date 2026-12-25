@@ -25,3 +25,18 @@ export function hashInView() {
     : sections.filter((section) => section.getBoundingClientRect().top <= line).pop();
   return !current || current === sections[0] ? "" : `#${current.id}`;
 }
+
+/**
+ * Days in a row with contributions, ending today. Today can still be empty
+ * without breaking the streak, since the day isn't over. days: oldest first.
+ */
+export function currentStreak(days) {
+  let i = days.length - 1;
+  if (days[i]?.count === 0) i -= 1;
+  let streak = 0;
+  while (i >= 0 && days[i].count > 0) {
+    streak += 1;
+    i -= 1;
+  }
+  return streak;
+}

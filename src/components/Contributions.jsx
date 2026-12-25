@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { currentStreak } from "../utils.js";
 
 // Faint to full green by GitHub's activity level, 0 to 4, on the dark tile.
 const LEVELS = ["bg-onblock/10", "bg-ok/40", "bg-ok/60", "bg-ok/80", "bg-ok"];
@@ -48,21 +49,6 @@ function widthClass(fromEnd) {
   if (fromEnd >= 36) return "hidden lg:grid";
   if (fromEnd >= 20) return "hidden sm:grid";
   return "grid";
-}
-
-/**
- * Days in a row with contributions, ending today. Today can still be empty
- * without breaking the streak, since the day isn't over. days: oldest first.
- */
-function currentStreak(days) {
-  let i = days.length - 1;
-  if (days[i]?.count === 0) i -= 1;
-  let streak = 0;
-  while (i >= 0 && days[i].count > 0) {
-    streak += 1;
-    i -= 1;
-  }
-  return streak;
 }
 
 /** { data, failed } from /api/contributions, which only exists on Vercel. */
